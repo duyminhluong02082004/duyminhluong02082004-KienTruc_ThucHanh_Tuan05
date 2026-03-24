@@ -1,0 +1,33 @@
+services:
+  flask1:
+    build: ./flask-app
+    container_name: luongminhduy_flask1
+    environment:
+      INSTANCE_NAME: flask1
+    networks:
+      - flasknet
+
+  flask2:
+    build: ./flask-app
+    container_name: luongminhduy_flask2
+    environment:
+      INSTANCE_NAME: flask2
+    networks:
+      - flasknet
+
+  nginx:
+    image: nginx:latest
+    container_name: luongminhduy_nginx
+    depends_on:
+      - flask1
+      - flask2
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - flasknet
+
+networks:
+  flasknet:
+    driver: bridge
